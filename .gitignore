@@ -1,0 +1,9 @@
+.DS_Store
+/build/
+/.venv/
+/research-runtime/
+__pycache__/
+*.pyc
+/assets/places.sqlite
+/assets/places.building
+/allCountries.zip

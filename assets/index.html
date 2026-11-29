@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nakshavell</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script><script defer src="desk.js"></script><script defer src="shalaka.js"></script></head>
+<body><header><strong>Nakshavell</strong><span>Birth charts</span></header><main><aside><h2>Birth details</h2>
+<details><summary>Paste a birth record</summary><p>Paste labelled lines for name, date, time, latitude, longitude and time zone. Use YYYY-MM-DD for the date and a 24-hour clock. Include the source or rating if available.</p><textarea id="pasted" rows="5"></textarea><button id="pasteRecord" type="button">Preview record</button><p id="pasteStatus" role="status"></p></details>
+<form id="birth">
+<label>Name <small>optional</small><input id="name" autocomplete="off"></label>
+<div class="pair"><label>Date<input id="day" type="date" min="1550-01-01" max="2650-12-31" required></label>
+<label>Local time<input id="clock" type="time" step="1" required></label></div>
+<label>Birthplace<input id="query" type="search" placeholder="Search for a city" autocomplete="off"></label>
+<button id="onlinePlace" type="button">Search place online</button><div id="matches" aria-live="polite"></div><p id="place"></p>
+<details id="manual"><summary>Coordinates and time zone</summary>
+<div class="pair"><label>Latitude<input id="latitude" type="number" step="any" min="-89.999999" max="89.999999" required></label>
+<label>Longitude<input id="longitude" type="number" step="any" min="-180" max="180" required></label></div>
+<label>Time zone<input id="zone" placeholder="Asia/Kolkata" required></label></details>
+<details id="repeated"><summary>Repeated clock time</summary><label>Occurrence<select id="occurrence"><option value="">Ask if ambiguous</option><option value="first">First occurrence</option><option value="second">Second occurrence</option></select></label></details>
+<details><summary>Calendar and clock rules</summary><label>Calendar<select id="calendar"><option>Gregorian</option><option>Julian</option></select></label>
+<label>Use<select id="clockRule"><option value="zone">Place time zone</option><option value="offset">Recorded UTC offset</option><option value="mean">Local mean solar time</option></select></label>
+<label>Recorded offset in hours<input id="fixedOffset" type="number" min="-18" max="18" step="any" value="0"></label></details>
+<details><summary>Notes, tags and life events</summary><label>Tags<input id="tags"></label><label>Notes<textarea id="notes"></textarea></label>
+<label>Event date<input id="lifeDate" type="date"></label><label>Event description<input id="lifeText"></label>
+<button type="button" id="addEvent">Add event</button><ul id="eventList"></ul></details>
+<button class="primary">Calculate chart</button>
+<div class="buttons"><button type="button" id="saveRecord">Save chart</button><button type="button" id="now">Use current time</button></div><p id="error" role="alert"></p>
+</form><section class="library"><h2>Chart collection</h2>
+<label>Saved charts<input id="librarySearch" type="search" placeholder="Search by name, tag or event"></label>
+<select id="library" aria-label="Saved charts"><option value="">Choose a saved chart</option></select>
+<div class="buttons"><button id="newRecord">New chart</button><button id="importRecord">Import file</button></div>
+<input id="sourceFile" type="file" accept=".json,.jhd,.xml,.krm,.karma" hidden>
+<div id="sessions" aria-label="Open charts"></div><p id="fileStatus" role="status"></p>
+</section></aside>
+<article><div class="heading"><div><h1 id="title">Birth chart</h1><p id="subtitle">Enter a date, time and birthplace to calculate your chart.</p></div></div>
+<section id="chartPreview" aria-label="Empty chart layout"></section><div id="output" hidden>
+<div class="buttons"><button id="pdf">Print / PDF</button><button id="image">Chart PNG</button><button id="backup">Export JSON</button><button id="excel">Export Excel</button></div>
+<div class="chart-tools"><label>Chart view<select id="division"><option value="all">Compare D1, D9 and D7</option><option value="1">D1 · Rashi</option><option value="9">D9 · Navamsha</option><option value="7">D7 · Saptamsha</option></select></label><label>Layout<select id="layout"><option>South Indian</option><option>North Indian</option></select></label></div><section aria-label="Birth charts" id="grid"></section><p id="instant"></p>
+<h2>Planet positions</h2><table><thead><tr id="columns"></tr></thead><tbody id="bodies"></tbody></table><details id="rectify"><summary>Trial birth time</summary><label>Step<select id="step"></select></label><div class="buttons"><button id="earlier">Earlier</button><button id="later">Later</button><button id="restore">Restore original time</button></div></details>
+<section class="study"><h2>Research workbench</h2><label>Study<select id="study"></select></label>
+<label id="factorLabel">Division<select id="factor"></select></label><div id="timingControls"><label>Study date<input id="eventDate" type="date" min="1550-01-01" max="2650-12-31"></label></div>
+<div id="yearLabel"><div class="pair"><label>Dasha year<select id="yearLength"><option>365.25</option><option>360</option></select></label><label id="depthLabel">Entry level<select id="depth"><option value="1">Major period</option><option value="2">Subperiod</option><option value="3">Third level</option><option value="4">Fourth level</option></select></label></div></div><label id="systemLabel">Dasha system<select id="system"></select></label>
+<div id="transitControls"><div class="pair"><label>First body<select id="planet1"></select></label><label>Second body<select id="planet2"></select></label></div><label>Days to search<input id="searchDays" type="number" value="30" min="1" max="366"></label></div>
+<button id="runStudy">Calculate study</button><span id="studyStatus" role="status"></span><div id="studyResults"></div></section></div>
+<details><summary>Ram Shalaka</summary><p>Choose a syllable to trace every ninth square and read the associated verse from the Ramcharitmanas.</p><div id="shalakaGrid" lang="hi"></div><p id="shalakaVerse" lang="hi" aria-live="polite"></p></details><details class="method"><summary>Calculation method and data</summary><p>D1 shows the birth positions. D9 divides each sign into nine equal parts and D7 divides it into seven. Each uses the classical Parashara sign sequence. Signs stay in fixed positions. The rising sign is house 1. Rahu is the true lunar node and Ketu is the opposite point.</p><p>Positions use Swiss Ephemeris with the bundled DE441-based planetary tables and Lahiri sidereal adjustment. Civil time uses the bundled IANA time-zone records where available. Birth dates support the Gregorian and Julian calendars, 1550–2650. Research dates use the Gregorian calendar.</p><p>Offline city names and coordinates come from GeoNames (CC BY 4.0), indexed from the worldwide populated-place records. Search includes common English aliases. You can also enter exact coordinates and a time zone. The optional online lookup sends the place name to Open-Meteo.</p></details>
+</article></main></body></html>

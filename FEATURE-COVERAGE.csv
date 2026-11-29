@@ -1,0 +1,39 @@
+Karmachitra feature,Jyotish Desk status,What was checked or remains
+Birth charts,Implemented,North and South Indian layouts share the same positions
+Six horoscopes,Implemented,Six open records and an editable local chart collection
+Current-moment chart,Implemented,Use current time at the selected location
+Birthplace database,Implemented,5235068 populated places and 11514267 indexed name entries from the upstream GeoNames extract
+Planetary data,Implemented,Six Swiss Ephemeris tables based on JPL DE441 plus a native ephemeris check
+Historical clocks,Implemented,IANA rules and repeated or skipped times plus fixed offsets and local mean solar time
+Calendar range,Implemented,1550 through 2650 with Gregorian and Julian birth dates
+Birth-time trials,Implemented,Gregorian step trials plus exact ascendant boundaries with trial and restore controls
+Chart library and events,Implemented,Save and reopen records with tags notes and dated life events
+Copying birth records,Partial,Labelled text paste accepts exact coordinates clock source and rating. Complex multi-calendar source tables remain unverified.
+Rashi and Vargas,Implemented,20 divisional views including the classical sixteen and a D1 D9 D7 comparison
+Varga constructions,Implemented,Alternative sign placements from the independent PyJHora engine
+Amsha rulers and grades,Partial,Ruler tables where the independent catalogue supplies them. Full Karmachitra grade classifications remain unverified.
+Planet details,Partial,Longitudes signs houses lunar mansions quarters and Baladi age states. Other Avastha families and Visha rules remain outstanding.
+Planetary war,Partial,Lists candidate pairs by angular separation. No winner assigned.
+Strengths,Implemented,Shadbala components Bhava Bala and sixteen-division Vimshopaka
+Ashtakavarga,Implemented,BAV SAV and Prastara contributor tables
+Upagrahas special Lagnas Sphutas Arudhas,Implemented,Separate tables with sign and degree
+Khara Grahas and Pushkara,Implemented,64th Navamsha 22nd Drekkana and Pushkara matches
+Guna of the native,Outstanding,The app-specific factor weights and chart-by-chart results need an independent reference
+Jaimini and Argala,Implemented,Seven Chara Karakas Brahma Rudra Maheshwara and Argala with obstructions
+Fifteen Dasha systems,Implemented,Four active levels at a chosen date in each of the fifteen named systems
+Dasha comparison and Pravesha,Implemented,Period rulers start and end times plus entry chart positions at the selected period level
+Dasha equivalence,Unverified,Exact agreement on year conventions method variants and edge cases requires reference outputs
+Transits,Partial,Natal and transit positions and sampled searches for signs lunar mansions Navamsha stations conjunctions oppositions and shared-sign transitions
+Divakar Naadi,Outstanding,The four timing levels of Dasha do not establish the Naadi progression rules
+Vedic and Yogini progressions,Outstanding,Independent method descriptions and worked examples are needed
+Pataki Risht Chakra,Outstanding,A verified worked example is needed for its timing and vedha rules
+Tajaka annual charts,Partial,Annual D1 and D9 Muntha year lord Sahams and Patyayini. Panchadhikari detail and matching the original return convention remain open.
+Mundane calendar,Partial,Solar ingresses Ardra Pravesha lunar days lunations and global eclipses. Event-specific Dasha compression remains open.
+Yogas,Partial,284 independently sourced rules from PyJHora. Exact catalogue matching and proof for every original Yoga remain unverified.
+Panchang and longitude calculator,Implemented,Lunar day mansion Yoga Karana weekday sunrise sunset and longitude tables
+Ram Shalaka,Partial,Selectable 225-cell traditional grid and resulting verse. Verse explanations remain open.
+Report and image export,Partial,Native print or PDF for the displayed chart and studies plus PNG export. Full original report selection remains open.
+Chart backup and Excel,Implemented,JSON backup and restore plus workbook with separate chart and event sheets
+External files,Partial,JHora and BirthData XML test records passed. Recognized Karmachitra JSON birth records supported. Actual KRM KARMA and PL9 round trips remain unverified.
+Calculation preferences,Partial,Clock basis division and Dasha year are selectable. Main chart uses Lahiri true nodes and whole-sign houses.
+Live comparison,Unverified,No Windows execution or numerical equivalence claim
